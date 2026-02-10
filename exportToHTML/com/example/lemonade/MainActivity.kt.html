@@ -1,0 +1,123 @@
+<html>
+<head>
+<title>MainActivity.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MainActivity.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">lemonade</span>
+
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">os</span><span class="s2">.</span><span class="s1">Bundle</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">activity</span><span class="s2">.</span><span class="s1">ComponentActivity</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">activity</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">setContent</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">Image</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">border</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">clickable</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.*</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">shape</span><span class="s2">.</span><span class="s1">RoundedCornerShape</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">MaterialTheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Surface</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Text</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.*</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Alignment</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Modifier</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">draw</span><span class="s2">.</span><span class="s1">clip</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">res</span><span class="s2">.</span><span class="s1">painterResource</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">res</span><span class="s2">.</span><span class="s1">stringResource</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">dp</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">sp</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">lemonade</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">LemonadeTheme</span>
+<span class="s1">import kotlin</span><span class="s2">.</span><span class="s1">random</span><span class="s2">.</span><span class="s1">Random</span>
+
+<span class="s0">class </span><span class="s1">MainActivity : ComponentActivity</span><span class="s2">() {</span>
+    <span class="s1">override </span><span class="s0">fun </span><span class="s1">onCreate</span><span class="s2">(</span><span class="s1">savedInstanceState: Bundle?</span><span class="s2">) {</span>
+        <span class="s0">super</span><span class="s2">.</span><span class="s1">onCreate</span><span class="s2">(</span><span class="s1">savedInstanceState</span><span class="s2">)</span>
+        <span class="s1">setContent </span><span class="s2">{</span>
+            <span class="s1">LemonadeTheme </span><span class="s2">{</span>
+                <span class="s1">LemonApp</span><span class="s2">()</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">LemonApp</span><span class="s2">() {</span>
+    <span class="s1">Surface</span><span class="s2">(</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxSize</span><span class="s2">(),</span>
+        <span class="s1">color </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">colorScheme</span><span class="s2">.</span><span class="s1">background</span>
+    <span class="s2">) {</span>
+        <span class="s1">LemonadeGame</span><span class="s2">()</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">LemonadeGame</span><span class="s2">() {</span>
+
+    <span class="s3">// Қолданба кезеңі: 1-ден 4-ке дейін</span>
+    <span class="s0">var </span><span class="s1">currentStep by remember </span><span class="s2">{ </span><span class="s1">mutableIntStateOf</span><span class="s2">(</span><span class="s4">1</span><span class="s2">) }</span>
+
+    <span class="s3">// Лимонды сығу үшін қажетті реттер</span>
+    <span class="s0">var </span><span class="s1">squeezeCount by remember </span><span class="s2">{ </span><span class="s1">mutableIntStateOf</span><span class="s2">(</span><span class="s4">0</span><span class="s2">) }</span>
+
+    <span class="s3">// Әр кезеңге сәйкес мәтін мен сурет таңдау</span>
+    <span class="s0">val </span><span class="s2">(</span><span class="s1">textRes</span><span class="s2">, </span><span class="s1">imageRes</span><span class="s2">) = </span><span class="s0">when </span><span class="s2">(</span><span class="s1">currentStep</span><span class="s2">) {</span>
+        <span class="s4">1 </span><span class="s2">-&gt; </span><span class="s1">stringResource</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">string</span><span class="s2">.</span><span class="s1">tap_lemon_tree</span><span class="s2">) </span><span class="s1">to R</span><span class="s2">.</span><span class="s1">drawable</span><span class="s2">.</span><span class="s1">lemon_tree</span>
+        <span class="s4">2 </span><span class="s2">-&gt; </span><span class="s1">stringResource</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">string</span><span class="s2">.</span><span class="s1">keep_tapping_lemon</span><span class="s2">) </span><span class="s1">to R</span><span class="s2">.</span><span class="s1">drawable</span><span class="s2">.</span><span class="s1">lemon_squeeze</span>
+        <span class="s4">3 </span><span class="s2">-&gt; </span><span class="s1">stringResource</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">string</span><span class="s2">.</span><span class="s1">tap_lemonade_to_drink</span><span class="s2">) </span><span class="s1">to R</span><span class="s2">.</span><span class="s1">drawable</span><span class="s2">.</span><span class="s1">lemon_drink</span>
+        <span class="s0">else </span><span class="s2">-&gt; </span><span class="s1">stringResource</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">string</span><span class="s2">.</span><span class="s1">tap_empty_glass</span><span class="s2">) </span><span class="s1">to R</span><span class="s2">.</span><span class="s1">drawable</span><span class="s2">.</span><span class="s1">lemon_restart</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// Лимон сығу үшін кездейсоқ реттер</span>
+    <span class="s0">if </span><span class="s2">(</span><span class="s1">currentStep </span><span class="s2">== </span><span class="s4">2 </span><span class="s2">&amp;&amp; </span><span class="s1">squeezeCount </span><span class="s2">== </span><span class="s4">0</span><span class="s2">) {</span>
+        <span class="s1">squeezeCount </span><span class="s2">= </span><span class="s1">Random</span><span class="s2">.</span><span class="s1">nextInt</span><span class="s2">(</span><span class="s4">2</span><span class="s2">, </span><span class="s4">5</span><span class="s2">) </span><span class="s3">// 2,3,4 арасында кездейсоқ</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// Column: мәтін мен кескінді тігінен орналастыру</span>
+    <span class="s1">Column</span><span class="s2">(</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxSize</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">wrapContentSize</span><span class="s2">(</span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">Center</span><span class="s2">),</span>
+        <span class="s1">horizontalAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">CenterHorizontally</span>
+    <span class="s2">) {</span>
+
+        <span class="s1">Text</span><span class="s2">(</span>
+            <span class="s1">text </span><span class="s2">= </span><span class="s1">textRes</span><span class="s2">,</span>
+            <span class="s1">fontSize </span><span class="s2">= </span><span class="s4">18</span><span class="s2">.</span><span class="s1">sp</span>
+        <span class="s2">)</span>
+
+        <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+
+        <span class="s1">Image</span><span class="s2">(</span>
+            <span class="s1">painter </span><span class="s2">= </span><span class="s1">painterResource</span><span class="s2">(</span><span class="s1">imageRes</span><span class="s2">),</span>
+            <span class="s1">contentDescription </span><span class="s2">= </span><span class="s1">textRes</span><span class="s2">,</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                <span class="s2">.</span><span class="s1">clickable </span><span class="s2">{</span>
+
+                    <span class="s0">when </span><span class="s2">(</span><span class="s1">currentStep</span><span class="s2">) {</span>
+                        <span class="s4">1 </span><span class="s2">-&gt; </span><span class="s1">currentStep </span><span class="s2">= </span><span class="s4">2 </span><span class="s3">// ағашты басқанда лимонға ауысу</span>
+                        <span class="s4">2 </span><span class="s2">-&gt; {</span>
+                            <span class="s1">squeezeCount</span><span class="s2">--</span>
+                            <span class="s0">if </span><span class="s2">(</span><span class="s1">squeezeCount </span><span class="s2">&lt;= </span><span class="s4">0</span><span class="s2">) </span><span class="s1">currentStep </span><span class="s2">= </span><span class="s4">3 </span><span class="s3">// лимон сығу аяқталды</span>
+                        <span class="s2">}</span>
+                        <span class="s4">3 </span><span class="s2">-&gt; </span><span class="s1">currentStep </span><span class="s2">= </span><span class="s4">4 </span><span class="s3">// лимонадты ішу</span>
+                        <span class="s4">4 </span><span class="s2">-&gt; </span><span class="s1">currentStep </span><span class="s2">= </span><span class="s4">1 </span><span class="s3">// бос стакан -&gt; қайтадан бастау</span>
+                    <span class="s2">}</span>
+                <span class="s2">}</span>
+                <span class="s2">.</span><span class="s1">border</span><span class="s2">(</span><span class="s4">2</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">colorScheme</span><span class="s2">.</span><span class="s1">primary</span><span class="s2">, </span><span class="s1">RoundedCornerShape</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                <span class="s2">.</span><span class="s1">clip</span><span class="s2">(</span><span class="s1">RoundedCornerShape</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+        <span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
